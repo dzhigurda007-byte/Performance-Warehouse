@@ -85,13 +85,14 @@ export function QtyPrompt({ visible, title, unit, max, initial, onClose, onSubmi
 
 // ------------------------------------------------------------------ номенклатура
 
-export function ItemPicker({ visible, onClose, onPick, allowCreate = true, newBarcode }: {
+export function ItemPicker({ visible, onClose, onPick, allowCreate = true, newBarcode, scanDestination = 'приёмку' }: {
   visible: boolean;
   onClose: () => void;
   onPick: (item: Item) => void;
   allowCreate?: boolean;
   /** Открыть сразу форму создания с этим штрихкодом (отсканирован неизвестный товар). */
   newBarcode?: string;
+  scanDestination?: string;
 }) {
   const api = useApi();
   const [q, setQ] = useState('');
@@ -108,7 +109,7 @@ export function ItemPicker({ visible, onClose, onPick, allowCreate = true, newBa
     if (!visible) return;
     setQ('');
     setCreating(false);
-    if (newBarcode) startCreate(newBarcode);
+    if (newBarcode) startCreate(newBarcode).catch(showError);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [visible, newBarcode]);
 
@@ -137,7 +138,7 @@ export function ItemPicker({ visible, onClose, onPick, allowCreate = true, newBa
           {fromScan ? (
             <View style={[s.card, { backgroundColor: colors.warnSoft, marginBottom: 12 }]}>
               <Text style={{ color: colors.text, fontWeight: '600' }}>Штрихкода {form.barcode} нет в базе</Text>
-              <Text style={{ color: colors.text }}>Заполните полное наименование и артикул — штрихкод проставлен автоматически, товар сразу попадёт в номенклатуру и в приёмку.</Text>
+              <Text style={{ color: colors.text }}>Заполните полное наименование и артикул — штрихкод проставлен автоматически, товар сразу попадёт в номенклатуру и в {scanDestination}.</Text>
             </View>
           ) : null}
           <Field label={fromScan ? 'Наименование полное *' : 'Наименование *'} value={form.name} multiline={fromScan}

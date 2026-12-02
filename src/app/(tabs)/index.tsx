@@ -105,6 +105,8 @@ export default function HomeScreen() {
       <Section title="Инструменты">
         {p.operate ? (
           <>
+            <Tile icon="☑" title="Инвентаризация" subtitle="Пересчитать товар сканером и выгрузить в Excel"
+              onPress={() => router.push('/tools/inventory')} />
             <Tile icon="⇄" title="Перемещение товара" subtitle="Весь товар или часть по одному ШК в другую ячейку"
               onPress={() => router.push('/move')} />
             <Tile icon="▣" title="Переместить короб" subtitle="Сканировать короб и выбрать новую ячейку"
