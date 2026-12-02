@@ -33,6 +33,7 @@ export default function MoreScreen() {
       {p.operate ? (
         <Section title="Инструменты">
           <View style={{ borderRadius: 12, overflow: 'hidden' }}>
+            {link('Инвентаризация', 'Пересчитать товар сканером и выгрузить в Excel', '/tools/inventory')}
             {link('Генератор коробов', 'Создать N коробов с номерами и QR, распечатать этикетки', '/tools/boxes')}
           </View>
         </Section>
